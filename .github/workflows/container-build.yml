@@ -8,6 +8,30 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: farmxchain
+          POSTGRES_USER: farmxchain
+          POSTGRES_PASSWORD: test-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - run: docker build --progress=plain -t farmxchain-check .
+      - name: Check application startup
+        run: |
+          docker run -d --network host --name app -e PORT=8080 -e JWT_SECRET=012345678901234567890123456789012345678901234567 -e DATABASE_URL=postgresql://farmxchain:test-only-password@localhost:5432/farmxchain farmxchain-check
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/ > /dev/null; then exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' app)" = false ]; then break; fi
+            sleep 2
+          done
+          docker logs app
+          exit 1
