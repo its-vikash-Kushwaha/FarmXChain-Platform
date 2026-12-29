@@ -24,13 +24,10 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-neutral-50">
       <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold text-neutral-900">
-            Welcome back, {user.email}
-          </h1>
-          <p className="mt-2 text-neutral-600">
-            You are logged in as <span className="font-semibold text-primary-600">{user.role}</span>
-          </p>
+        <div className="dashboard-intro">
+          <span className="eyebrow">Your workspace · {user.role}</span>
+          <h1>Welcome back, {user.name || user.email}</h1>
+          <p>Manage your FarmXChain activity and find your next action.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">

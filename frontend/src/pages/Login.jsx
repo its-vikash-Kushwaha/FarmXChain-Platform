@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import AuthService from '../services/AuthService';
 import Logo from '../components/Logo';
 
@@ -10,7 +10,6 @@ const Login = () => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setCredentials({
@@ -40,9 +39,17 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div className="bg-white rounded-2xl shadow-medium p-10 border border-neutral-100">
+    <div className="auth-shell">
+      <div className="auth-layout">
+        <aside className="auth-story" style={{ '--crop-photo': "url(/crops/wheat.jpg)" }}>
+          <div className="auth-story-brand"><Logo size="small" /> FarmXChain</div>
+          <div>
+            <span className="eyebrow light">Agricultural marketplace</span>
+            <h1>From farm to market.</h1>
+            <p>Connect farmers and buyers, discover produce and follow crop journeys in one place.</p>
+          </div>
+        </aside>
+        <div className="auth-form">
           <div className="text-center">
             <div className="flex justify-center mb-6">
               <Logo className="h-14 w-auto" />
@@ -101,13 +108,6 @@ const Login = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between">
-              <div className="text-sm">
-                <a href="#" className="font-medium text-primary-600 hover:text-primary-500">
-                  Forgot password?
-                </a>
-              </div>
-            </div>
 
             <div>
               <button

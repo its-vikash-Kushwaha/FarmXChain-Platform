@@ -7,6 +7,14 @@ import CropList from '../components/CropList';
 const Marketplace = () => {
     const [crops, setCrops] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [search, setSearch] = useState('');
+    const [sort, setSort] = useState('recent');
+    const visibleCrops = crops.filter(crop =>
+        [crop.cropName, crop.originLocation, crop.farmer?.farmName].some(value =>
+            value?.toLowerCase().includes(search.trim().toLowerCase())
+        )
+    ).sort((a, b) => sort === 'price-low' ? Number(a.pricePerKg) - Number(b.pricePerKg)
+        : sort === 'price-high' ? Number(b.pricePerKg) - Number(a.pricePerKg) : b.id - a.id);
     const [error, setError] = useState('');
     const [orderModal, setOrderModal] = useState({ show: false, crop: null });
     const [orderQuantity, setOrderQuantity] = useState('');
@@ -81,15 +89,29 @@ const Marketplace = () => {
         <div className="min-h-screen bg-gray-50">
             <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
                 <div className="px-4 py-6 sm:px-0">
-                    <div className="flex justify-between items-center mb-8">
+                    <section className="market-hero" style={{ '--crop-photo': "url(/crops/wheat.jpg)" }}>
+                        <div className="market-hero-content">
+                            <span className="eyebrow light">FarmXChain marketplace</span>
+                            <h1>Fresh crops, directly from farms.</h1>
+                            <p>Explore available produce, meet farmers and review crop details before ordering.</p>
+                        </div>
+                    </section>
+                    <div className="market-toolbar">
                         <div>
-                            <h1 className="text-3xl font-bold text-gray-900">Marketplace</h1>
-                            <p className="mt-1 text-sm text-gray-600">
-                                Explore certified crops from verifiable farmers.
-                            </p>
+                            <span className="eyebrow">Browse produce</span>
+                            <h2>Available crops <span className="result-count">{visibleCrops.length}</span></h2>
+                        </div>
+                        <div className="market-controls">
+                            <label className="sr-only" htmlFor="crop-search">Search crops</label>
+                            <input id="crop-search" type="search" placeholder="Search crop or location" value={search} onChange={e => setSearch(e.target.value)} />
+                            <label className="sr-only" htmlFor="crop-sort">Sort crops</label>
+                            <select id="crop-sort" value={sort} onChange={e => setSort(e.target.value)}>
+                                <option value="recent">Newest first</option>
+                                <option value="price-low">Price: low to high</option>
+                                <option value="price-high">Price: high to low</option>
+                            </select>
                         </div>
                     </div>
-
                     {error && (
                         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
                             {error}
@@ -102,7 +124,7 @@ const Marketplace = () => {
                             <p className="mt-4 text-gray-600 font-medium">Loading marketplace...</p>
                         </div>
                     ) : (
-                        <CropList crops={crops} showVerification={true} onBuy={handleBuyClick} />
+                        <CropList crops={visibleCrops} showVerification={true} onBuy={handleBuyClick} />
                     )}
                 </div>
             </div>

@@ -53,13 +53,13 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-400 via-secondary-500 to-accent-600 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center register-shell py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="bg-neutral-50 rounded-lg shadow-xl p-8 border border-neutral-200">
           {/* Header Section */}
           <div className="text-center">
             <Logo size="large" className="mx-auto mb-6" />
-            <h2 className="text-3xl font-thin text-neutral-900 mb-2">
+            <h2 className="text-3xl font-bold text-neutral-900 mb-2">
               Join FarmXChain
             </h2>
             <p className="text-neutral-600 font-medium">
