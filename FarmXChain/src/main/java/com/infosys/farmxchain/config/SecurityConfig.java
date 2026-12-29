@@ -41,6 +41,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authz -> authz
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/login", "/register", "/dashboard", "/marketplace", "/farmer-profile",
+                                "/crop-management", "/admin-dashboard", "/user-management", "/farmer-verification", "/statistics",
+                                "/admin/orders", "/farmer-list", "/farmers/{id}", "/profile", "/orders", "/tracking/{orderId}",
+                                "/distributors", "/distributor-dashboard", "/earnings", "/retailers", "/consumers").permitAll()
                         .requestMatchers("/", "/index.html", "/static/**", "/assets/**", "/logo.svg", "/logo192.png", "/logo512.png", "/favicon.ico", "/manifest.json", "/asset-manifest.json", "/robots.txt").permitAll()
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers("/api/v1/swagger-ui.html").permitAll()
