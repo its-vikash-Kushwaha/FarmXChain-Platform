@@ -11,7 +11,8 @@ public class FarmXChainApplication {
         if (databaseUrl != null && databaseUrl.startsWith("postgres")) {
             java.net.URI uri = java.net.URI.create(databaseUrl);
             String[] credentials = uri.getUserInfo().split(":", 2);
-            System.setProperty("spring.datasource.url", "jdbc:postgresql://" + uri.getHost() + ":" + uri.getPort() + uri.getPath());
+            int port = uri.getPort() < 0 ? 5432 : uri.getPort();
+            System.setProperty("spring.datasource.url", "jdbc:postgresql://" + uri.getHost() + ":" + port + uri.getPath());
             System.setProperty("spring.datasource.username", credentials[0]);
             System.setProperty("spring.datasource.password", credentials[1]);
         }
