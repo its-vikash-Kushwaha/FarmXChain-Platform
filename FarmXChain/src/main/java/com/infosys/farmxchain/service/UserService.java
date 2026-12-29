@@ -88,6 +88,11 @@ public class UserService {
 
         try {
             user.setStatus(UserStatus.valueOf(status.toUpperCase()));
+            if (UserStatus.ACTIVE.equals(user.getStatus())) {
+                user.setIsVerified(true);
+            } else if (UserStatus.SUSPENDED.equals(user.getStatus())) {
+                user.setIsVerified(false);
+            }
             User updatedUser = userRepository.save(user);
             return AuthService.convertUserToDTO(updatedUser);
         } catch (IllegalArgumentException e) {

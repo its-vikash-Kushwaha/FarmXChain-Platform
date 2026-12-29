@@ -1,5 +1,18 @@
 # FarmXChain 🌾⛓️
 
+## Explore the live demo
+
+Open [FarmXChain](https://farmxchain-platform.onrender.com/login) and sign in with either demo account.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Farmer | `farmer.demo@farmxchain.example` | `FarmDemo2026!Explore` |
+| Consumer | `consumer.demo@farmxchain.example` | `ConsumerDemo2026!Explore` |
+
+The farmer has been approved by the administrator. These shared accounts are
+for exploring the demo only. Please avoid entering personal or sensitive data.
+The free hosting service may take a minute to wake up.
+
 FarmXChain is a revolutionary, blockchain-powered agricultural supply chain platform designed to bring transparency and trust between farmers, retailers, and consumers. By leveraging Ethereum blockchain technology and a modern web stack, FarmXChain provides an immutable record of a crop's journey—from the initial soil registration to the final marketplace transaction.
 
 ## 📋 Table of Contents
