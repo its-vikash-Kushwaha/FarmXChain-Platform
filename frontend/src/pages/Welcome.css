@@ -1,0 +1,57 @@
+.welcome-page { background: #f8f8ef; color: #18372c; min-height: 100vh; }
+.home-container { max-width: 1280px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 56px); }
+.welcome-header { background: #fff; border-bottom: 1px solid var(--line); }
+.welcome-header-inner, .welcome-footer > div { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.home-nav, .welcome-actions, .welcome-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(10px, 2vw, 24px); }
+.home-nav a, .welcome-footer nav a, .welcome-signin { font-size: .9rem; font-weight: 650; }
+.home-nav a:hover, .welcome-footer nav a:hover, .welcome-signin:hover { text-decoration: underline; }
+.welcome-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid transparent; border-radius: 8px; padding: 11px 17px; min-height: 44px; font-size: .9rem; font-weight: 700; }
+.welcome-button.primary { background: #225b41; color: #fff; }
+.welcome-button.primary:hover { background: #154530; }
+.welcome-button.secondary { border-color: #b6c8b5; background: #fff; color: #234c35; }
+.welcome-button.secondary:hover { background: #eaf2e5; }
+.welcome-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); padding-block: clamp(36px, 7vw, 88px); }
+.welcome-hero h1, .home-section h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.045em; line-height: 1.03; }
+.welcome-hero h1 { font-size: clamp(50px, 7vw, 96px); margin-block: 12px 18px; }
+.welcome-hero-copy > p:not(.eyebrow), .home-section-heading p { color: #4c6355; max-width: 43ch; line-height: 1.6; }
+.welcome-hero-copy .welcome-actions { margin-top: 24px; }
+.welcome-hero-photo { width: 100%; aspect-ratio: 1.12; object-fit: cover; border-radius: 18px; }
+.home-showcase { background: #edf2e7; }
+.home-section { padding-block: clamp(32px, 5vw, 64px); }
+.home-section h2 { font-size: clamp(32px, 4.4vw, 54px); }
+.home-section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+.home-section-heading p { margin-top: 8px; }
+.home-crop-grid, .home-guide-grid { display: grid; gap: 16px; }
+.home-crop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-crop { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.home-crop img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
+.home-crop div { padding: 14px 16px; }
+.home-crop p { color: #526958; font-size: .8rem; }
+.home-crop h3, .home-guide h3 { font-size: 1.25rem; font-weight: 700; }
+.home-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 22px; }
+.home-guide { padding: clamp(18px, 3vw, 34px); background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.home-guide ol { list-style: decimal; padding-left: 22px; margin-top: 12px; color: #4c6355; }
+.home-guide li + li { margin-top: 8px; }
+.home-faq { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; }
+.home-faq details { border-bottom: 1px solid #cdd9cc; padding: 15px 0; }
+.home-faq summary { cursor: pointer; font-weight: 650; }
+.home-faq details p { margin: 10px 0 0; color: #4c6355; }
+.home-cta { background: #173f30; color: #fff; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; padding: clamp(22px, 5vw, 48px); }
+.home-cta .primary { background: #dcebbd; color: #173f30; }
+.home-cta .primary:hover { background: #cce0a6; }
+.welcome-footer { background: #fff; border-top: 1px solid var(--line); }
+.welcome-footer > div { flex-wrap: wrap; padding-block: 12px; }
+@media (max-width: 760px) {
+  .welcome-header-inner { flex-wrap: wrap; padding-block: 10px; }
+  .home-nav { order: 3; width: 100%; }
+  .welcome-hero, .home-faq { grid-template-columns: 1fr; }
+  .welcome-hero-photo { aspect-ratio: 1.7; }
+  .home-crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .welcome-header-inner { gap: 10px; }
+  .welcome-header-inner .brand-link { font-size: 1rem; gap: 5px; }
+  .welcome-header-inner .brand-logo { width: 30px !important; height: 30px !important; }
+  .welcome-header-inner .welcome-button { padding-inline: 8px; font-size: .8rem; }
+  .home-guide-grid { grid-template-columns: 1fr; }
+}
