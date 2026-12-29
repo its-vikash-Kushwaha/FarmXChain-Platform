@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8080/api/v1/logistics';
+const API_URL = (process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080/api/v1').replace(/\/$/, '') + '/logistics';
 
 const getAuthHeader = () => {
     const token = localStorage.getItem('token');

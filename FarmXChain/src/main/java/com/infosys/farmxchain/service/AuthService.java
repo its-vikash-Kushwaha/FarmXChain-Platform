@@ -45,6 +45,9 @@ public class AuthService {
         }
 
         Role role = Role.valueOf(request.getRole().toUpperCase());
+        if (role == Role.ADMIN) {
+            throw new UnauthorizedException("Administrator registration is restricted");
+        }
 
         User user = User.builder()
                 .email(request.getEmail())
