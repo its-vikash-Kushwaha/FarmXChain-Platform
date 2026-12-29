@@ -5,9 +5,7 @@ const API_BASE_URL = (process.env.REACT_APP_API_BASE_URL || 'http://localhost:80
 class AuthService {
   async login(credentials) {
     try {
-      console.log('Sending login request:', credentials);
       const response = await axios.post(`${API_BASE_URL}/auth/login`, credentials);
-      console.log('Login response:', response.data);
       const { data } = response.data;
       const { token, user } = data;
 

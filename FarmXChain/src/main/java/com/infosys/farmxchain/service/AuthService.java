@@ -54,7 +54,7 @@ public class AuthService {
                 .name(request.getName())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(role)
-                .status(UserStatus.PENDING)
+                .status(role == Role.FARMER ? UserStatus.PENDING : UserStatus.ACTIVE)
                 .phoneNumber(request.getPhoneNumber())
                 .address(request.getAddress())
                 .city(request.getCity())
@@ -87,6 +87,11 @@ public class AuthService {
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new UnauthorizedException("Invalid email or password");
+        }
+
+        if (UserStatus.PENDING.equals(user.getStatus()) &&
+                (user.getRole() == Role.CONSUMER || user.getRole() == Role.RETAILER || user.getRole() == Role.DISTRIBUTOR)) {
+            user.setStatus(UserStatus.ACTIVE);
         }
 
         // Check if account is suspended/blocked

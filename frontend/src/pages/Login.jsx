@@ -33,7 +33,7 @@ const Login = () => {
         setError(response.message || 'Login failed');
       }
     } catch (err) {
-      setError(err.message || 'Login failed');
+      setError(typeof err === 'string' ? err : err.message || 'Login failed');
     } finally {
       setLoading(false);
     }
