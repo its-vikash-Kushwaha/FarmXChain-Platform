@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import CropService from '../services/CropService';
 
+const illustrativeCropImages = {
+  wheat: '/crops/wheat.jpg',
+  rice: '/crops/rice.jpg',
+  tomato: '/crops/tomato.jpg',
+  potato: '/crops/potato.jpg'
+};
+
 const CropList = ({ crops: initialCrops, showVerification = true, onBuy }) => {
   const user = JSON.parse(localStorage.getItem('user'));
   const isBuyer = ['RETAILER', 'DISTRIBUTOR', 'CONSUMER'].includes(user?.role);
@@ -55,18 +62,20 @@ const CropList = ({ crops: initialCrops, showVerification = true, onBuy }) => {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {crops.map((crop) => (
+      {crops.map((crop) => {
+        const imageUrl = crop.imageUrl || illustrativeCropImages[crop.cropName?.trim().toLowerCase()];
+        const isIllustration = !crop.imageUrl && Boolean(imageUrl);
+        return (
         <div key={crop.id} className="bg-white rounded-xl shadow-lg run-in-animation overflow-hidden flex flex-col h-full border border-gray-100 hover:shadow-xl transition-shadow duration-300">
           {/* Image Section */}
           <div className="h-48 w-full bg-gray-200 relative">
-            {crop.imageUrl ? (
+            {imageUrl ? (
               <img
-                src={crop.imageUrl}
+                src={imageUrl}
                 alt={crop.cropName}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = 'https://placehold.co/600x400?text=No+Image';
+                  e.currentTarget.style.display = 'none';
                 }}
               />
             ) : (
@@ -75,6 +84,12 @@ const CropList = ({ crops: initialCrops, showVerification = true, onBuy }) => {
                   <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
                 </svg>
               </div>
+            )}
+
+            {isIllustration && (
+              <span className="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
+                Example photo
+              </span>
             )}
 
             {/* Blockchain Badge */}
@@ -209,7 +224,8 @@ const CropList = ({ crops: initialCrops, showVerification = true, onBuy }) => {
             </div>
           </div>
         </div>
-      ))}
+      );
+      })}
     </div>
   );
 };

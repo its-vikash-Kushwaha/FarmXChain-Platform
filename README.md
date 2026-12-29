@@ -336,3 +336,16 @@ This project was developed as part of the **Infosys Springboard** internship pro
 ---
 
 **Made with 🌾 for a transparent agricultural future**
+
+### Crop example photos
+
+Listings without an uploaded image can show an example photo for wheat, rice, tomato and potato. These photos illustrate the crop type and do not depict the specific lot.
+
+Photo sources on Wikimedia Commons
+
+- [Wheat](https://commons.wikimedia.org/wiki/File:Triticum_aestivum_-_Common_Wheat_01.jpg)
+- [Rice](https://commons.wikimedia.org/wiki/File:US_long_grain_rice.jpg)
+- [Tomato](https://commons.wikimedia.org/wiki/File:Tomatoes_(USDA_OPC).jpg)
+- [Potato](https://commons.wikimedia.org/wiki/File:Potatoes.jpg)
+
+Images have been resized for the marketplace.
