@@ -1,7 +1,7 @@
 FROM node:20-alpine AS frontend
 WORKDIR /app
 COPY frontend/package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 COPY frontend/ ./
 ENV REACT_APP_API_BASE_URL=/api/v1
 ENV CI=false
