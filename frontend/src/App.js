@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AuthService from './services/AuthService';
 import AuthGuard from './utils/AuthGuard';
 import Login from './pages/Login';
+import Welcome from './pages/Welcome';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import FarmerProfile from './pages/FarmerProfile';
@@ -59,7 +60,7 @@ function App() {
 
   const handleLogout = () => {
     AuthService.logout();
-    window.location.href = '/login';
+    window.location.href = '/';
   };
 
   return (
@@ -165,7 +166,7 @@ function App() {
               <UserList role="CONSUMER" title="Consumers" />
             </AuthGuard>
           } />
-          <Route path="/" element={<Navigate to="/dashboard" />} />
+          <Route path="/" element={<Welcome />} />
         </Routes>
       </div>
     </Router >
